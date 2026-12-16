@@ -12,4 +12,4 @@ crons = ["* * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "the-wolf-mod-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "91caa230-cb2e-47d5-85b9-5ff4f44d218d"
