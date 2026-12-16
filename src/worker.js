@@ -89,7 +89,6 @@ async function settlePrediction(env, result) {
   const weightRow = await env.DB.prepare("SELECT value FROM app_state WHERE key='strategy_weights'").first();
   let weights = { frequency: 1, momentum: 1, transition: 1, streak: 1 };
   if (weightRow?.value) { try { weights = { ...weights, ...JSON.parse(weightRow.value) }; } catch {} }
-  const actualSize = result.number >= 5 ? 'BIG' : 'SMALL';
   for (const key of Object.keys(weights)) {
     if (!votes[key]) continue;
     weights[key] = Math.max(0.25, Math.min(2.5, weights[key] * (votes[key] === actualSize ? 1.04 : 0.96)));
