@@ -33,7 +33,7 @@ async function pollAndUpdate(env) {
       headers: { 'accept': 'application/json, text/plain, */*', 'user-agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36', 'referer': 'https://draw.ar-lottery01.com/', 'origin': 'https://draw.ar-lottery01.com' },
       cf: { cacheTtl: 0, cacheEverything: false }
     });
-    if (!res.ok) throw new Error(`Source HTTP ${res.status}`);
+    if (!res.ok) { const detail = (await res.text()).slice(0, 500); throw new Error("Source HTTP " + res.status + ": " + detail); }
     const body = await res.json();
     const list = body?.data?.list || body?.data?.records || body?.list || [];
     const rows = list.map(normalizeSource).filter(Boolean);
