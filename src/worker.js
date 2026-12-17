@@ -30,7 +30,7 @@ async function pollAndUpdate(env) {
   let status = 'ok', message = 'Fetched successfully';
   try {
     const res = await fetch(`${SOURCE_URL}?page=1&limit=100&t=${Date.now()}`, {
-      headers: { 'accept': 'application/json', 'user-agent': 'THE-WOLF-MOD/1.0' },
+      headers: { 'accept': 'application/json, text/plain, */*', 'user-agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36', 'referer': 'https://draw.ar-lottery01.com/', 'origin': 'https://draw.ar-lottery01.com' },
       cf: { cacheTtl: 0, cacheEverything: false }
     });
     if (!res.ok) throw new Error(`Source HTTP ${res.status}`);
